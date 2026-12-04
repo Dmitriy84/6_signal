@@ -46,6 +46,30 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -pass env:SIGNAL_PASS -in signal-state.enc \
             | tar xz -C ~/.local/share
 
+      - name: Random delay (06:30-07:00 Kyiv)
+        run: |
+          TZ=Europe/Kyiv
+          export TZ
+          
+          CURRENT=$(date +%H:%M)
+          
+          if [ "$CURRENT" != "06:30" ]; then
+            echo "Not the correct Kyiv-time trigger. Skipping."
+            exit 0
+          fi
+          
+          DELAY=$(shuf -i 0-1799 -n 1)
+          
+          echo "Random delay: ${DELAY} seconds"
+          sleep "$DELAY"
+          
+          if [ "$(date +%H:%M)" \< "07:00" ]; then
+            echo "Within allowed time window."
+          else
+            echo "Outside allowed time window. Skipping."
+            exit 1
+          fi
+
       - name: Send message to 3BKP
         env:
           NUM: ${{ secrets.SIGNAL_NUMBER }}
