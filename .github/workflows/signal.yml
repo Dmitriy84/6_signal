@@ -55,5 +55,4 @@ jobs:
         run: |
           MSG="${INPUT_MSG:-Hello from GitHub Actions: $WORKFLOW run $RUN_NUMBER}"
           MSG="Hello from GitHub Actions: $WORKFLOW run $RUN_NUMBER"
-          echo "Sending message to Signal 'signal-cli -a "$NUM" send -g "$GROUP" -m "$MSG"'"
-          signal-cli -a "$NUM" send -g "$GROUP" -m "$MSG"
+          signal-cli -v -a "$NUM" send -g "$GROUP" -m "$MSG"
