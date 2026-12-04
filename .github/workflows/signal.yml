@@ -10,7 +10,7 @@ on:
   # push:
   #   branches: [main]
   # schedule:
-  #   - cron: "0 8 * * 1"
+  #   - cron: "0 8 * * 1"   # weekly keep-alive, Mondays 08:00 UTC
 
 concurrency: signal
 
@@ -20,6 +20,8 @@ jobs:
     permissions:
       contents: read
     steps:
+      - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -37,10 +39,11 @@ jobs:
 
       - name: Restore Signal state
         env:
-          SIGNAL_DATA: ${{ secrets.SIGNAL_DATA }}
+          SIGNAL_PASS: ${{ secrets.SIGNAL_PASS }}
         run: |
           mkdir -p ~/.local/share
-          echo "$SIGNAL_DATA" | base64 -d | tar xz -C ~/.local/share
+          openssl enc -d -aes-256-cbc -pbkdf2 -pass env:SIGNAL_PASS -in signal-state.enc \
+            | tar xz -C ~/.local/share
 
       - name: Send message to 3BKP
         env:
