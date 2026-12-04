@@ -70,7 +70,7 @@ jobs:
             exit 1
           fi
 
-      - name: Send message to 3BKP
+      - name: Send message to group
         env:
           NUM: ${{ secrets.SIGNAL_NUMBER }}
           GROUP: ${{ secrets.SIGNAL_GROUP_ID }}
