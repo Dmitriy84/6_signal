@@ -53,6 +53,6 @@ jobs:
           WORKFLOW: ${{ github.workflow }}
           RUN_NUMBER: ${{ github.run_number }}
         run: |
+          MSG="${INPUT_MSG:-Hello from GitHub Actions: $WORKFLOW run $RUN_NUMBER}"
           MSG="Hello from GitHub Actions: $WORKFLOW run $RUN_NUMBER"
-#          MSG="${INPUT_MSG:-Hello from GitHub Actions: $WORKFLOW run $RUN_NUMBER}"
           signal-cli -a "$NUM" send -g "$GROUP" -m "$MSG"
