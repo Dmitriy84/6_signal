@@ -9,8 +9,9 @@ on:
         default: "+"
   # push:
   #   branches: [main]
-  # schedule:
-  #   - cron: "0 8 * * 1"   # weekly keep-alive, Mondays 08:00 UTC
+  schedule:
+    # 06:30 Kyiv time, winter and summer
+    - cron: "30 3,4 * * 1-6"
 
 concurrency: signal
 
