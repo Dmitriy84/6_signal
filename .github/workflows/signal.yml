@@ -78,5 +78,11 @@ jobs:
           WORKFLOW: ${{ github.workflow }}
           RUN_NUMBER: ${{ github.run_number }}
         run: |
+          echo "Account fingerprint:"
+          printf '%s' "$NUM" | sha256sum
+
+          echo "Group fingerprint:"
+          printf '%s' "$GROUP" | sha256sum
+          
           MSG="${INPUT_MSG:-Hello from GitHub Actions: $WORKFLOW run $RUN_NUMBER}"
           signal-cli -v -a "$NUM" send -g "$GROUP" -m "$MSG"
