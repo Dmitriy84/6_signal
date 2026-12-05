@@ -1,9 +1,8 @@
-
 name: Schedule Test
 
 on:
   schedule:
-    - cron: "38 9 * * *"
+    - cron: "*/5 * * * *"
       timezone: "Europe/Kyiv"
 
   workflow_dispatch:
@@ -15,8 +14,6 @@ jobs:
       - name: Confirm scheduled execution
         run: |
           echo "Schedule triggered successfully!"
-          echo "UTC time:"
-          date -u
-          echo "Kyiv time:"
-          TZ=Europe/Kyiv date
           echo "Event: ${{ github.event_name }}"
+          date -u
+          TZ=Europe/Kyiv date
