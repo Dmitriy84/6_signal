@@ -2,8 +2,7 @@ name: Schedule Test
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
-#      timezone: "Europe/Kyiv"
+    - cron: "20 * * * *"          # every hour at :20
 
   workflow_dispatch:
 
