@@ -1,0 +1,22 @@
+
+name: Schedule Test
+
+on:
+  schedule:
+    - cron: "38 9 * * *"
+      timezone: "Europe/Kyiv"
+
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm scheduled execution
+        run: |
+          echo "Schedule triggered successfully!"
+          echo "UTC time:"
+          date -u
+          echo "Kyiv time:"
+          TZ=Europe/Kyiv date
+          echo "Event: ${{ github.event_name }}"
